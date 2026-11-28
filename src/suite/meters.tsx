@@ -274,15 +274,15 @@ export function MeterCard({
   children,
 }: {
   label: string;
-  verdict: string;
+  verdict?: string;
   tone?: "below" | "within" | "above";
   children: ReactNode;
 }) {
   return (
-    <div className="tk-metercard">
+    <div className={verdict ? "tk-metercard" : "tk-metercard is-bare"}>
       <span className="tk-metercard-label">{label}</span>
       <div className="tk-metercard-body">{children}</div>
-      <span className={`tk-metercard-verdict is-${tone}`}>{verdict}</span>
+      {verdict ? <span className={`tk-metercard-verdict is-${tone}`}>{verdict}</span> : null}
     </div>
   );
 }
