@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.19
+
+- `ArcGauge` takes `compare`: a second value drawn as a hollow dot on the arc (for example your own article against a master's), named in its label and tooltip.
+
 ## 0.3.18
 
 - `ArcGauge`: larger number and labels that stay readable in a small tile, more room between the number and its unit, and the scale ends sit further below the arc.

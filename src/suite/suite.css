@@ -1400,6 +1400,11 @@ a.tk-list-body:hover {
   stroke: var(--tk-c-green);
   stroke-opacity: 0.4;
 }
+.tk-gauge-compare {
+  fill: var(--tk-card);
+  stroke: var(--tk-muted);
+  stroke-width: 3;
+}
 .tk-gauge-mark {
   stroke: var(--tk-ink);
 }
