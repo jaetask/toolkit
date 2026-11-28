@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.20
+
+- Meters in the same family as `ArcGauge`: `ClockMeter` (a dial, for time), `BlockMeter` (a row of blocks, for small counts like words per sentence), `PipMeter` (pips, for counts), `ZoneMeter` (a scale with named zones), `SplitMeter` (a share against the rest) and `IconMeter` (an icon, a number and a mini strip). Each shows the usual band in green, the value in ink, and an optional `compare` value as a hollow dot.
+
 ## 0.3.19
 
 - `ArcGauge` takes `compare`: a second value drawn as a hollow dot on the arc (for example your own article against a master's), named in its label and tooltip.

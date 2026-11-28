@@ -1427,6 +1427,161 @@ a.tk-list-body:hover {
   fill: var(--tk-muted);
   font-size: 18px;
 }
+.tk-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.tk-meter-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+}
+.tk-meter-head,
+.tk-meter-iconhead {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.tk-meter-row .tk-meter-head {
+  flex-direction: column;
+  gap: 0;
+}
+.tk-meter-iconhead {
+  align-items: center;
+  gap: 10px;
+}
+.tk-meter-icon {
+  display: inline-flex;
+  color: var(--tk-muted);
+}
+.tk-meter-icon svg {
+  width: 28px;
+  height: 28px;
+}
+.tk-meter-value {
+  color: var(--tk-ink);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.tk-meter-unit {
+  color: var(--tk-muted);
+  font-size: 14px;
+}
+.tk-meter-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.tk-meter-clock {
+  display: block;
+  width: 112px;
+  flex: none;
+  height: auto;
+}
+.tk-meter-track {
+  fill: none;
+  stroke: var(--tk-line);
+}
+.tk-meter-band {
+  fill: none;
+  stroke: var(--tk-c-green);
+  stroke-opacity: 0.4;
+}
+.tk-meter-fill,
+.tk-meter-on,
+.tk-meter-marker {
+  fill: var(--tk-ink);
+}
+.tk-meter-off {
+  fill: var(--tk-line);
+}
+.tk-meter-inband,
+.tk-meter-bandfill {
+  fill: var(--tk-c-green);
+  fill-opacity: 0.4;
+}
+.tk-meter-soft {
+  fill: var(--tk-c-green);
+  fill-opacity: 0.14;
+}
+.tk-meter-bandline {
+  fill: var(--tk-c-green);
+}
+.tk-meter-tick {
+  fill: var(--tk-muted);
+  font-size: 14px;
+}
+.tk-meter-split {
+  display: flex;
+  height: 28px;
+  margin-top: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--tk-line);
+}
+.tk-meter-split-on {
+  display: block;
+  background: var(--tk-ink);
+}
+.tk-meter-split-band,
+.tk-meter-mini {
+  position: relative;
+  display: block;
+  height: 10px;
+}
+.tk-meter-split-band > span {
+  position: absolute;
+  top: 2px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--tk-c-green);
+  opacity: 0.45;
+}
+.tk-meter-split-labels {
+  display: flex;
+  justify-content: space-between;
+  color: var(--tk-muted);
+  font-size: 13px;
+}
+.tk-meter-mini {
+  height: 8px;
+  margin: 10px 4px 4px;
+  border-radius: 999px;
+  background: var(--tk-line);
+}
+.tk-meter-mini-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: var(--tk-c-green);
+  opacity: 0.45;
+}
+.tk-meter-mini-ghost {
+  position: absolute;
+  top: -4px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border: 3px solid var(--tk-muted);
+  border-radius: 999px;
+  background: var(--tk-card);
+  box-sizing: border-box;
+}
+.tk-meter-mini-mark {
+  position: absolute;
+  top: -6px;
+  width: 4px;
+  height: 20px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--tk-ink);
+}
 .tk-voice {
   display: flex;
   align-items: center;

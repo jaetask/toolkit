@@ -114,6 +114,16 @@ export {
 } from "./chat.js";
 export { ArcGauge, type GaugeTone, gaugeTone } from "./gauge.js";
 export {
+  BlockMeter,
+  ClockMeter,
+  IconMeter,
+  type MeterProps,
+  meterTone,
+  PipMeter,
+  SplitMeter,
+  ZoneMeter,
+} from "./meters.js";
+export {
   type ChatVoice,
   MicIcon,
   StopIcon,
