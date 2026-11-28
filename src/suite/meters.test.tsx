@@ -87,3 +87,13 @@ test("a meter card puts the label on top, the meter in the middle and the verdic
     /tk-metercard-label">Read time<\/span><div class="tk-metercard-body">.*<\/div><span class="tk-metercard-verdict is-above">Top of range</,
   );
 });
+
+test("a MeterCard without a verdict has no bottom line", () => {
+  const html = renderToStaticMarkup(
+    <MeterCard label="Read time">
+      <ClockMeter value={8} {...base} />
+    </MeterCard>,
+  );
+  assert.match(html, /^<div class="tk-metercard is-bare">/);
+  assert.doesNotMatch(html, /tk-metercard-verdict/);
+});

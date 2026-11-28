@@ -1438,6 +1438,10 @@ a.tk-list-body:hover {
   background: var(--tk-card);
   box-sizing: border-box;
 }
+.tk-metercard.is-bare {
+  grid-template-rows: auto 1fr;
+  min-height: 0;
+}
 .tk-metercard-label {
   color: var(--tk-muted);
   font-size: 14px;

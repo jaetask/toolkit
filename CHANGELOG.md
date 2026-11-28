@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.22
+
+- `MeterCard`: `verdict` is optional. Without it the tile has no bottom line and no minimum height, so it is only as tall as its meter.
+
 ## 0.3.21
 
 - `MeterCard`: one tile for any gauge or meter, the same size in a grid: the label on top, the meter centred in the middle, and a one-word verdict at the bottom, coloured by tone.
