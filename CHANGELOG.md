@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.21
+
+- `MeterCard`: one tile for any gauge or meter, the same size in a grid: the label on top, the meter centred in the middle, and a one-word verdict at the bottom, coloured by tone.
+
 ## 0.3.20
 
 - Meters in the same family as `ArcGauge`: `ClockMeter` (a dial, for time), `BlockMeter` (a row of blocks, for small counts like words per sentence), `PipMeter` (pips, for counts), `ZoneMeter` (a scale with named zones), `SplitMeter` (a share against the rest) and `IconMeter` (an icon, a number and a mini strip). Each shows the usual band in green, the value in ink, and an optional `compare` value as a hollow dot.

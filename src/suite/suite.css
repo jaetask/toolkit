@@ -1427,6 +1427,51 @@ a.tk-list-body:hover {
   fill: var(--tk-muted);
   font-size: 18px;
 }
+.tk-metercard {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 8px;
+  height: 100%;
+  min-height: 250px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--tk-card);
+  box-sizing: border-box;
+}
+.tk-metercard-label {
+  color: var(--tk-muted);
+  font-size: 14px;
+}
+.tk-metercard-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  min-width: 0;
+}
+.tk-metercard-body .tk-gauge {
+  max-width: 230px;
+  margin: 0 auto;
+}
+.tk-metercard-body .tk-meter-row {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.tk-metercard-body .tk-meter-clock {
+  width: 104px;
+}
+.tk-metercard-verdict {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--tk-c-green);
+}
+.tk-metercard-verdict.is-below {
+  color: var(--tk-c-amber);
+}
+.tk-metercard-verdict.is-above {
+  color: var(--tk-c-blue);
+}
 .tk-meter {
   display: flex;
   flex-direction: column;

@@ -266,3 +266,23 @@ export function IconMeter({ icon, ...props }: MeterProps & { icon: ReactNode }) 
 }
 
 export const meterTone = gaugeTone;
+
+export function MeterCard({
+  label,
+  verdict,
+  tone = "within",
+  children,
+}: {
+  label: string;
+  verdict: string;
+  tone?: "below" | "within" | "above";
+  children: ReactNode;
+}) {
+  return (
+    <div className="tk-metercard">
+      <span className="tk-metercard-label">{label}</span>
+      <div className="tk-metercard-body">{children}</div>
+      <span className={`tk-metercard-verdict is-${tone}`}>{verdict}</span>
+    </div>
+  );
+}

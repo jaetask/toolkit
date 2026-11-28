@@ -117,6 +117,7 @@ export {
   BlockMeter,
   ClockMeter,
   IconMeter,
+  MeterCard,
   type MeterProps,
   meterTone,
   PipMeter,

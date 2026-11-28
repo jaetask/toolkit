@@ -1,7 +1,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BlockMeter, ClockMeter, IconMeter, PipMeter, SplitMeter, ZoneMeter } from "./index.js";
+import {
+  BlockMeter,
+  ClockMeter,
+  IconMeter,
+  MeterCard,
+  PipMeter,
+  SplitMeter,
+  ZoneMeter,
+} from "./index.js";
 
 const base = {
   band: { min: 5, max: 8 },
@@ -66,4 +74,16 @@ test("the split bar fills to the share, and the icon meter shows the icon and a 
   );
   assert.match(icon, /<b>B<\/b>/);
   assert.match(icon, /tk-meter-mini-ghost/);
+});
+
+test("a meter card puts the label on top, the meter in the middle and the verdict at the bottom", () => {
+  const html = renderToStaticMarkup(
+    <MeterCard label="Read time" verdict="Top of range" tone="above">
+      <ClockMeter value={8} {...base} />
+    </MeterCard>,
+  );
+  assert.match(
+    html,
+    /tk-metercard-label">Read time<\/span><div class="tk-metercard-body">.*<\/div><span class="tk-metercard-verdict is-above">Top of range</,
+  );
 });
