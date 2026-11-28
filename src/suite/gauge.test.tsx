@@ -35,3 +35,19 @@ test("a value outside the band is marked below or above, and the scale grows to 
   assert.match(html, />3,000</);
   assert.match(html, /tk-gauge-dot is-above/);
 });
+
+test("a compare value shows as a hollow dot and in the label", () => {
+  const html = renderToStaticMarkup(
+    <ArcGauge
+      value={1957}
+      band={{ min: 1218, max: 1957 }}
+      scale={{ from: 0, to: 2500 }}
+      unit="words"
+      label="Words"
+      compare={{ value: 908, label: "Ours" }}
+    />,
+  );
+  assert.match(html, /usual 1,218 to 1,957, Ours 908"/);
+  assert.match(html, /class="tk-gauge-compare"/);
+  assert.match(html, /<title>Ours: 908 words<\/title>/);
+});
