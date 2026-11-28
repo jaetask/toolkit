@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.18
+
+- `ArcGauge`: larger number and labels that stay readable in a small tile, more room between the number and its unit, and the scale ends sit further below the arc.
+
 ## 0.3.17
 
 - `ArcGauge`: the usual band is a clear green against the grey track, in light and dark.

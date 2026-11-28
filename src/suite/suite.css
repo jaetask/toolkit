@@ -1414,13 +1414,13 @@ a.tk-list-body:hover {
 }
 .tk-gauge-value {
   fill: var(--tk-ink);
-  font-size: 30px;
+  font-size: 40px;
   font-weight: 800;
 }
 .tk-gauge-unit,
 .tk-gauge-edge {
   fill: var(--tk-muted);
-  font-size: 13px;
+  font-size: 18px;
 }
 .tk-voice {
   display: flex;

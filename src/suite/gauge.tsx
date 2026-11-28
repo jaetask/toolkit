@@ -44,7 +44,7 @@ export function ArcGauge({
   return (
     <svg
       className="tk-gauge"
-      viewBox="0 0 300 180"
+      viewBox="0 0 300 200"
       role="img"
       aria-label={`${label}: ${format(value)} ${unit}, usual ${format(band.min)} to ${format(band.max)}`}
     >
@@ -69,16 +69,16 @@ export function ArcGauge({
         strokeLinecap="round"
       />
       <circle cx={x1.toFixed(1)} cy={y1.toFixed(1)} r={6} className={`tk-gauge-dot is-${tone}`} />
-      <text x={CX} y={CY - 18} textAnchor="middle" className="tk-gauge-value">
+      <text x={CX} y={CY - 24} textAnchor="middle" className="tk-gauge-value">
         {format(value)}
       </text>
-      <text x={CX} y={CY + 4} textAnchor="middle" className="tk-gauge-unit">
+      <text x={CX} y={CY + 8} textAnchor="middle" className="tk-gauge-unit">
         {unit}
       </text>
-      <text x={CX - R} y={CY + 26} textAnchor="middle" className="tk-gauge-edge">
+      <text x={CX - R} y={CY + 44} textAnchor="middle" className="tk-gauge-edge">
         {format(from)}
       </text>
-      <text x={CX + R} y={CY + 26} textAnchor="middle" className="tk-gauge-edge">
+      <text x={CX + R} y={CY + 44} textAnchor="middle" className="tk-gauge-edge">
         {format(to)}
       </text>
     </svg>
