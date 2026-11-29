@@ -92,3 +92,86 @@ export function ArcGauge({
     </svg>
   );
 }
+
+const LX0 = 24;
+const LX1 = 276;
+const LY = 110;
+
+export function LineGauge({
+  value,
+  band,
+  scale,
+  unit,
+  label,
+  compare,
+  format = (n) => n.toLocaleString("en"),
+}: {
+  value: number;
+  band: { min: number; max: number };
+  scale?: { from: number; to: number };
+  unit: string;
+  label: string;
+  compare?: { value: number; label: string };
+  format?: (n: number) => string;
+}) {
+  const from = scale?.from ?? 0;
+  const to = Math.max(scale?.to ?? band.max * 1.3, value, band.max, compare?.value ?? 0, from + 1);
+  const x = (v: number) => LX0 + Math.max(0, Math.min(1, (v - from) / (to - from))) * (LX1 - LX0);
+  const tone = gaugeTone(value, band);
+  const vx = x(value).toFixed(1);
+  return (
+    <svg
+      className="tk-gauge"
+      viewBox="0 0 300 162"
+      role="img"
+      aria-label={`${label}: ${format(value)}${unit ? ` ${unit}` : ""}, usual ${format(band.min)} to ${format(band.max)}${compare ? `, ${compare.label} ${format(compare.value)}` : ""}`}
+    >
+      <line
+        x1={LX0}
+        y1={LY}
+        x2={LX1}
+        y2={LY}
+        className="tk-gauge-track"
+        strokeWidth={STROKE}
+        strokeLinecap="round"
+      />
+      <line
+        x1={x(band.min).toFixed(1)}
+        y1={LY}
+        x2={Math.max(x(band.max), x(band.min) + 4).toFixed(1)}
+        y2={LY}
+        className="tk-gauge-band"
+        strokeWidth={STROKE}
+      />
+      {compare ? (
+        <circle cx={x(compare.value).toFixed(1)} cy={LY} r={9} className="tk-gauge-compare">
+          <title>{`${compare.label}: ${format(compare.value)} ${unit}`}</title>
+        </circle>
+      ) : null}
+      <line
+        x1={vx}
+        y1={LY + STROKE / 2 + 6}
+        x2={vx}
+        y2={LY - STROKE / 2 - 6}
+        className="tk-gauge-mark"
+        strokeWidth={4}
+        strokeLinecap="round"
+      />
+      <circle cx={vx} cy={LY - STROKE / 2 - 8} r={6} className={`tk-gauge-dot is-${tone}`} />
+      <text x={CX} y={50} textAnchor="middle" className="tk-gauge-value">
+        {format(value)}
+      </text>
+      {unit ? (
+        <text x={CX} y={72} textAnchor="middle" className="tk-gauge-unit">
+          {unit}
+        </text>
+      ) : null}
+      <text x={LX0} y={LY + 42} textAnchor="middle" className="tk-gauge-edge">
+        {format(from)}
+      </text>
+      <text x={LX1} y={LY + 42} textAnchor="middle" className="tk-gauge-edge">
+        {format(to)}
+      </text>
+    </svg>
+  );
+}

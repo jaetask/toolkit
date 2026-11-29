@@ -112,7 +112,7 @@ export {
   Trajectory,
   usageOf,
 } from "./chat.js";
-export { ArcGauge, type GaugeTone, gaugeTone } from "./gauge.js";
+export { ArcGauge, type GaugeTone, gaugeTone, LineGauge } from "./gauge.js";
 export {
   BlockMeter,
   ClockMeter,
