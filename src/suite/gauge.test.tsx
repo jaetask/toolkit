@@ -66,7 +66,7 @@ test("the line gauge lays the arc flat: the number sits over its tick, and a val
   assert.match(html, /aria-label="Numbered: 0, usual 0 to 3, Ours 2"/);
   assert.match(
     html,
-    /<text x="24.0" y="45" text-anchor="middle" class="tk-gauge-pin is-within">0<\/text>/,
+    /<text x="23.0" y="35" text-anchor="middle" class="tk-gauge-pin is-within">0<\/text>/,
   );
   assert.match(html, />1<\/text>/);
   assert.match(html, />5<\/text>/);
