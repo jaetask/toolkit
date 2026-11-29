@@ -97,7 +97,7 @@ export function BlockMeter(props: MeterProps) {
       x={10 + (k - 1) * w + 1}
       y={14}
       width={Math.max(1, w - 2)}
-      height={32}
+      height={28}
       rx={3}
       className={cell(k)}
     />
@@ -105,7 +105,7 @@ export function BlockMeter(props: MeterProps) {
   return (
     <figure className="tk-meter" ref={box}>
       <Head {...props} />
-      <svg viewBox="0 0 300 74" className="tk-meter-svg" role="img" aria-label={describe(props)}>
+      <svg viewBox="0 0 300 70" className="tk-meter-svg" role="img" aria-label={describe(props)}>
         <g {...tip(texts.band)}>
           <rect
             x={10 + (lo - 1) * w}
@@ -122,7 +122,7 @@ export function BlockMeter(props: MeterProps) {
         {cells.filter(({ n: k }) => k > Math.round(value)).map(({ id, n: k }) => rect(id, k))}
         {compare ? (
           <g {...tip(texts.compare)}>
-            <Ghost cx={10 + (Math.max(1, Math.round(compare.value)) - 0.5) * w} cy={62} />
+            <Ghost cx={10 + (Math.max(1, Math.round(compare.value)) - 0.5) * w} cy={58} />
           </g>
         ) : null}
       </svg>
