@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.23
+
+- `LineGauge`: the `ArcGauge` laid flat, with the same props: a thick track with the usual band in green, a needle and dot for the value, an optional `compare` hollow dot, the number above and the scale ends below. A value outside the scale sits at the nearest end.
+
 ## 0.3.22
 
 - `MeterCard`: `verdict` is optional. Without it the tile has no bottom line and no minimum height, so it is only as tall as its meter.
