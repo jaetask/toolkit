@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { type GaugeLabels, useTips } from "./tip.js";
 
 export type GaugeTone = "below" | "within" | "above";
@@ -135,59 +136,76 @@ export function ArcGauge(props: GaugeProps) {
   );
 }
 
-const LX0 = 24;
-const LX1 = 276;
-const LY = 66;
+const LINE = { stroke: 18, pad: 14, top: 44 };
 
 export function LineGauge(props: GaugeProps) {
   const { value, band, unit, compare, format = plain } = props;
   const { from, to, at } = scaleOf(props);
-  const x = (v: number) => LX0 + at(v) * (LX1 - LX0);
+  const { box, tip, layer } = useTips();
+  const [width, setWidth] = useState(300);
+  useEffect(() => {
+    const el = box.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const watch = new ResizeObserver(([entry]) => {
+      if (entry) setWidth(Math.max(120, Math.round(entry.contentRect.width)));
+    });
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, [box]);
+  const sw = LINE.stroke;
+  const x0 = LINE.pad + sw / 2;
+  const x1 = width - LINE.pad - sw / 2;
+  const y = LINE.top + sw / 2;
+  const x = (v: number) => x0 + at(v) * (x1 - x0);
   const tone = gaugeTone(value, band);
   const vx = x(value).toFixed(1);
   const texts = tipTexts(props);
-  const { box, tip, layer } = useTips();
   return (
-    <span className="tk-gauge-box" ref={box}>
-      <svg className="tk-gauge" viewBox="0 0 300 118" role="img" aria-label={summary(props)}>
+    <span className="tk-gauge-box is-line" ref={box}>
+      <svg
+        className="tk-gauge tk-gauge-line"
+        viewBox={`0 0 ${width} ${y + sw / 2 + 30}`}
+        role="img"
+        aria-label={summary(props)}
+      >
         <line
-          x1={LX0}
-          y1={LY}
-          x2={LX1}
-          y2={LY}
+          x1={x0}
+          y1={y}
+          x2={x1}
+          y2={y}
           className="tk-gauge-track"
-          strokeWidth={STROKE}
+          strokeWidth={sw}
           strokeLinecap="round"
         />
         <g {...tip(texts.band)}>
           <line
             x1={x(band.min).toFixed(1)}
-            y1={LY}
+            y1={y}
             x2={Math.max(x(band.max), x(band.min) + 4).toFixed(1)}
-            y2={LY}
+            y2={y}
             className="tk-gauge-band"
-            strokeWidth={STROKE}
+            strokeWidth={sw}
           />
         </g>
         {compare ? (
           <g {...tip(texts.compare)}>
-            <circle cx={x(compare.value).toFixed(1)} cy={LY} r={9} className="tk-gauge-compare" />
+            <circle cx={x(compare.value).toFixed(1)} cy={y} r={7} className="tk-gauge-compare" />
           </g>
         ) : null}
         <g {...tip(texts.value)}>
-          <line x1={vx} y1={LY + 16} x2={vx} y2={14} className="tk-gauge-hit" strokeWidth={28} />
+          <line x1={vx} y1={y + 14} x2={vx} y2={6} className="tk-gauge-hit" strokeWidth={24} />
           <line
             x1={vx}
-            y1={LY + STROKE / 2 + 4}
+            y1={y + sw / 2 + 4}
             x2={vx}
-            y2={LY - STROKE / 2 - 4}
+            y2={y - sw / 2 - 4}
             className="tk-gauge-mark"
-            strokeWidth={4}
+            strokeWidth={3}
             strokeLinecap="round"
           />
           <text
-            x={Math.min(LX1, Math.max(LX0, x(value))).toFixed(1)}
-            y={LY - STROKE / 2 - 10}
+            x={Math.min(x1, Math.max(x0, x(value))).toFixed(1)}
+            y={y - sw / 2 - 9}
             textAnchor="middle"
             className={`tk-gauge-pin is-${tone}`}
           >
@@ -195,10 +213,10 @@ export function LineGauge(props: GaugeProps) {
             {unit ? <tspan className="tk-gauge-unit"> {unit}</tspan> : null}
           </text>
         </g>
-        <text x={LX0} y={LY + 42} textAnchor="middle" className="tk-gauge-edge">
+        <text x={x0} y={y + sw / 2 + 22} textAnchor="middle" className="tk-gauge-edge">
           {format(from)}
         </text>
-        <text x={LX1} y={LY + 42} textAnchor="middle" className="tk-gauge-edge">
+        <text x={x1} y={y + sw / 2 + 22} textAnchor="middle" className="tk-gauge-edge">
           {format(to)}
         </text>
       </svg>

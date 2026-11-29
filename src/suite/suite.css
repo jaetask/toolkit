@@ -1439,9 +1439,15 @@ a.tk-list-body:hover {
 .tk-metercard-body .tk-gauge-box .tk-gauge {
   max-width: none;
 }
+.tk-metercard-body .tk-gauge-box.is-line {
+  max-width: none;
+}
+.tk-gauge-line .tk-gauge-edge {
+  font-size: 14px;
+}
 .tk-gauge-pin {
   fill: var(--tk-ink);
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 800;
 }
 .tk-gauge-pin.is-below {
