@@ -1427,6 +1427,62 @@ a.tk-list-body:hover {
   fill: var(--tk-muted);
   font-size: 18px;
 }
+.tk-gauge-box {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+.tk-metercard-body .tk-gauge-box {
+  max-width: 230px;
+  margin: 0 auto;
+}
+.tk-metercard-body .tk-gauge-box .tk-gauge {
+  max-width: none;
+}
+.tk-gauge-pin {
+  fill: var(--tk-ink);
+  font-size: 30px;
+  font-weight: 800;
+}
+.tk-gauge-pin.is-below {
+  fill: var(--tk-c-amber);
+}
+.tk-gauge-pin.is-above {
+  fill: var(--tk-c-blue);
+}
+.tk-gauge-hit {
+  stroke: transparent;
+}
+.tk-gauge-hitbox {
+  fill: transparent;
+}
+.tk-tipped {
+  cursor: default;
+  outline: none;
+}
+.tk-tipped:focus-visible {
+  outline: 2px solid var(--tk-ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.tk-meter {
+  position: relative;
+  margin: 0;
+}
+.tk-tip {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, calc(-100% - 8px));
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--tk-ink);
+  color: var(--tk-card);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
 .tk-metercard {
   display: grid;
   grid-template-rows: auto 1fr auto;

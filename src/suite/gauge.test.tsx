@@ -49,10 +49,10 @@ test("a compare value shows as a hollow dot and in the label", () => {
   );
   assert.match(html, /usual 1,218 to 1,957, Ours 908"/);
   assert.match(html, /class="tk-gauge-compare"/);
-  assert.match(html, /<title>Ours: 908 words<\/title>/);
+  assert.match(html, /aria-label="Ours: 908"/);
 });
 
-test("the line gauge is the arc laid flat: value, band, ends and a value below the scale held at the start", () => {
+test("the line gauge lays the arc flat: the number sits over its tick, and a value below the scale sits at the start", () => {
   const html = renderToStaticMarkup(
     <LineGauge
       value={0}
@@ -64,10 +64,30 @@ test("the line gauge is the arc laid flat: value, band, ends and a value below t
     />,
   );
   assert.match(html, /aria-label="Numbered: 0, usual 0 to 3, Ours 2"/);
-  assert.match(html, />0<\/text>/);
+  assert.match(
+    html,
+    /<text x="24.0" y="45" text-anchor="middle" class="tk-gauge-pin is-within">0<\/text>/,
+  );
   assert.match(html, />1<\/text>/);
   assert.match(html, />5<\/text>/);
-  assert.match(html, /<line x1="24.0" y1="127" x2="24.0"/);
   assert.match(html, /tk-gauge-compare/);
   assert.doesNotMatch(html, /tk-gauge-unit/);
+});
+
+test("every marker names itself on hover and focus: the value, the usual band and ours with its note", () => {
+  const html = renderToStaticMarkup(
+    <LineGauge
+      value={7}
+      band={{ min: 5, max: 10 }}
+      scale={{ from: 3, to: 12 }}
+      unit=""
+      label="Headings"
+      valueLabel="Nevo's average"
+      bandLabel="His usual"
+      compare={{ value: 4, label: "Ours", note: "The future of software" }}
+    />,
+  );
+  assert.match(html, /tabindex="0" role="img" aria-label="Nevo&#x27;s average: 7"/);
+  assert.match(html, /aria-label="His usual: 5–10"/);
+  assert.match(html, /aria-label="Ours: 4 · The future of software"/);
 });
