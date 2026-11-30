@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.24
+
+- `ChatLayout`: the chat column collapses to a thin rail with the same panel icon as the sidebar. Each layout remembers whether its chat is open.
+- `LineGauge`: the number sits over its tick, and it draws in real pixels, so a narrow tile keeps the thick track and a readable number.
+- Every gauge and meter names its value, usual band and compare on hover and focus (`valueLabel`, `bandLabel`).
+- `ClockMeter` in a `MeterCard` is as tall as the arc gauge, and `BlockMeter` blocks are about 12% shorter.
+
 ## 0.3.23
 
 - `LineGauge`: the `ArcGauge` laid flat, with the same props: a thick track with the usual band in green, a needle and dot for the value, an optional `compare` hollow dot, the number above and the scale ends below. A value outside the scale sits at the nearest end.
