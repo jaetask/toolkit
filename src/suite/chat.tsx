@@ -313,6 +313,30 @@ export function ModelsSettings({
 
 const NO_STORAGE = { getItem: () => null, setItem: () => undefined };
 
+const ChatCollapseIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+    <rect x="4" y="4" width="16" height="16" rx="2" />
+    <path d="M15 4v16" />
+  </svg>
+);
+
+function useChatCollapsed(id: string) {
+  const key = `tk-chat-collapsed-${id}`;
+  const [collapsed, setCollapsed] = useState(false);
+  useEffect(() => {
+    try {
+      setCollapsed(localStorage.getItem(key) === "true");
+    } catch {}
+  }, [key]);
+  const set = (next: boolean) => {
+    setCollapsed(next);
+    try {
+      localStorage.setItem(key, String(next));
+    } catch {}
+  };
+  return [collapsed, set] as const;
+}
+
 export function ChatLayout({
   id,
   top,
@@ -332,8 +356,36 @@ export function ChatLayout({
     panelIds: [`${id}-content`, `${id}-chat`],
     onlySaveAfterUserInteractions: true,
   });
+  const [collapsed, setCollapsed] = useChatCollapsed(id);
+  const main = (
+    <div className="tk-chat-layout-main">
+      {top}
+      <div className="tk-chat-layout-body" data-fill={fill ? "true" : undefined}>
+        {children}
+      </div>
+    </div>
+  );
+  const toggle = (
+    <Button
+      variant="ghost"
+      size="icon-sm"
+      className="tk-icon-button"
+      aria-label={collapsed ? "Expand chat" : "Collapse chat"}
+      aria-pressed={collapsed}
+      onClick={() => setCollapsed(!collapsed)}
+    >
+      <ChatCollapseIcon />
+    </Button>
+  );
+  if (collapsed)
+    return (
+      <div className="tk-chat-layout" data-chat="collapsed">
+        {main}
+        <div className="tk-chat-layout-rail">{toggle}</div>
+      </div>
+    );
   return (
-    <div className="tk-chat-layout">
+    <div className="tk-chat-layout" data-chat="open">
       <ResizablePanelGroup
         orientation="horizontal"
         id={id}
@@ -347,12 +399,7 @@ export function ChatLayout({
           maxSize="80"
           className="flex min-w-0"
         >
-          <div className="tk-chat-layout-main">
-            {top}
-            <div className="tk-chat-layout-body" data-fill={fill ? "true" : undefined}>
-              {children}
-            </div>
-          </div>
+          {main}
         </ResizablePanel>
         <ResizableHandle
           withHandle
@@ -363,6 +410,7 @@ export function ChatLayout({
           <aside className="tk-chat-layout-chat" aria-label="Chat">
             {chat}
           </aside>
+          <div className="tk-chat-layout-rail">{toggle}</div>
         </ResizablePanel>
       </ResizablePanelGroup>
     </div>
